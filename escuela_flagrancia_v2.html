@@ -1,0 +1,2958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escuela de Flagrancia - Plan de Trabajo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --guinda: #8B1538;
+            --guinda-dark: #6B0F2A;
+            --guinda-light: #A91D47;
+            --gris-oscuro: #4A4A4A;
+            --gris-medio: #6B6B6B;
+            --gris-claro: #F5F5F5;
+            --blanco: #FFFFFF;
+            --negro: #1A1A1A;
+            --acento-rojo: #C41E3A;
+            --verde-completado: #28a745;
+            --amarillo-pendiente: #ffc107;
+            
+            /* Variables para modo oscuro */
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F5F5F5;
+            --bg-card: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --text-muted: #6B6B6B;
+            --border-color: #E0E0E0;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+        }
+
+        /* Modo Oscuro - Estilos completos */
+        body.dark-mode {
+            --bg-primary: #1A1A2E;
+            --bg-secondary: #16213E;
+            --bg-card: #1F2940;
+            --text-primary: #EAEAEA;
+            --text-secondary: #B8B8B8;
+            --text-muted: #888888;
+            --border-color: #2D3748;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+            color: var(--text-primary);
+        }
+
+        /* Header en modo oscuro */
+        body.dark-mode .header {
+            border-bottom-color: var(--guinda);
+        }
+
+        body.dark-mode .header h1 {
+            color: #E8A0B0;
+        }
+
+        body.dark-mode .header .subtitle,
+        body.dark-mode .header .institution {
+            color: var(--text-secondary);
+        }
+
+        /* Contenedores principales */
+        body.dark-mode .section,
+        body.dark-mode .progress-container,
+        body.dark-mode .calendario-container,
+        body.dark-mode .modal-content,
+        body.dark-mode .modulos-progress-section {
+            background: var(--bg-card);
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        body.dark-mode .section-title {
+            color: #E8A0B0;
+        }
+
+        body.dark-mode .section p {
+            color: var(--text-secondary);
+        }
+
+        /* Tabs */
+        body.dark-mode .tabs-nav {
+            background: var(--bg-card);
+        }
+
+        body.dark-mode .tab-btn {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+        }
+
+        body.dark-mode .tab-btn:hover {
+            background: #2D3748;
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .tab-btn.active {
+            background: linear-gradient(135deg, var(--guinda) 0%, var(--guinda-dark) 100%);
+            color: white;
+        }
+
+        /* Barra de progreso */
+        body.dark-mode .progress-title {
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .progress-stats {
+            color: var(--text-secondary);
+        }
+
+        body.dark-mode .progress-bar {
+            background: var(--bg-secondary);
+        }
+
+        body.dark-mode .progress-detail-item {
+            color: var(--text-secondary);
+        }
+
+        body.dark-mode .detail-icon.pending {
+            background: var(--bg-secondary);
+            border-color: var(--text-muted);
+            color: var(--text-muted);
+        }
+
+        /* Módulos */
+        body.dark-mode .modulo-card {
+            background: var(--bg-secondary);
+            border-color: var(--border-color);
+        }
+
+        body.dark-mode .modulo-header {
+            background: var(--bg-card);
+        }
+
+        body.dark-mode .modulo-header:hover {
+            background: #2D3748;
+        }
+
+        body.dark-mode .modulo-info h4 {
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .modulo-info .duracion {
+            color: var(--text-muted);
+        }
+
+        body.dark-mode .modulo-content {
+            background: var(--bg-secondary);
+        }
+
+        body.dark-mode .modulo-inner {
+            border-top-color: var(--border-color);
+        }
+
+        body.dark-mode .subtemas-list li {
+            color: var(--text-secondary);
+        }
+
+        body.dark-mode .lecturas-box {
+            background: var(--bg-card);
+        }
+
+        body.dark-mode .lecturas-box h5 {
+            color: #E8A0B0;
+        }
+
+        body.dark-mode .lecturas-box li {
+            color: var(--text-secondary);
+        }
+
+        /* Calendario */
+        body.dark-mode .calendario-header h3 {
+            color: #E8A0B0;
+        }
+
+        body.dark-mode .leyenda span {
+            color: var(--text-secondary);
+        }
+
+        body.dark-mode .sesion-item {
+            background: var(--bg-secondary);
+        }
+
+        body.dark-mode .sesion-item:hover {
+            background: #2D3748;
+        }
+
+        body.dark-mode .sesion-titulo {
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .sesion-modulo {
+            color: var(--text-muted);
+        }
+
+        body.dark-mode .sesion-checkbox {
+            border-color: #E8A0B0;
+        }
+
+        /* Participantes */
+        body.dark-mode .participante-card {
+            background: var(--bg-secondary);
+            border-color: var(--border-color);
+        }
+
+        body.dark-mode .participante-card.filled {
+            background: var(--bg-card);
+        }
+
+        body.dark-mode .participante-nombre {
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .participante-cargo {
+            color: var(--text-muted);
+        }
+
+        body.dark-mode .participante-card.empty {
+            border-color: var(--border-color);
+            background: transparent;
+        }
+
+        body.dark-mode .participante-card.empty:hover {
+            background: #2D3748;
+            border-color: var(--guinda);
+        }
+
+        body.dark-mode .add-participante {
+            color: var(--text-muted);
+        }
+
+        body.dark-mode .btn-edit {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+        }
+
+        body.dark-mode .btn-edit:hover {
+            background: #2D3748;
+        }
+
+        body.dark-mode .btn-delete {
+            background: #3D2020;
+            color: #FF8A8A;
+        }
+
+        body.dark-mode .btn-delete:hover {
+            background: #4D2525;
+        }
+
+        /* Recursos */
+        body.dark-mode .recursos-categoria h4 {
+            color: #E8A0B0;
+            border-bottom-color: var(--border-color);
+        }
+
+        body.dark-mode .recurso-item {
+            background: var(--bg-secondary);
+        }
+
+        body.dark-mode .recurso-item:hover {
+            background: #2D3748;
+        }
+
+        body.dark-mode .recurso-info h5 {
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .recurso-info p {
+            color: var(--text-muted);
+        }
+
+        /* Fase 2 */
+        body.dark-mode .fase2-item {
+            background: var(--bg-secondary);
+        }
+
+        body.dark-mode .fase2-item h4 {
+            color: #E8A0B0;
+        }
+
+        body.dark-mode .fase2-item p {
+            color: var(--text-secondary);
+        }
+
+        body.dark-mode .target-badge {
+            background: var(--bg-card);
+            color: #E8A0B0;
+            border-color: #E8A0B0;
+        }
+
+        /* Dashboard */
+        body.dark-mode .dashboard-card {
+            background: var(--bg-card);
+        }
+
+        body.dark-mode .dashboard-card .dashboard-label,
+        body.dark-mode .dashboard-card .dashboard-sublabel {
+            color: var(--text-muted);
+        }
+
+        body.dark-mode .dashboard-card .dashboard-value {
+            color: #E8A0B0;
+        }
+
+        body.dark-mode .modulos-progress-title {
+            color: #E8A0B0;
+        }
+
+        body.dark-mode .modulo-progress-name {
+            color: var(--text-secondary);
+        }
+
+        body.dark-mode .modulo-progress-bar {
+            background: var(--bg-secondary);
+        }
+
+        body.dark-mode .proxima-sesion-card {
+            background: linear-gradient(135deg, #2D1F2F 0%, var(--bg-card) 100%);
+            border-color: #E8A0B0;
+        }
+
+        body.dark-mode .proxima-sesion-titulo {
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .proxima-sesion-fecha {
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        body.dark-mode .footer {
+            border-top-color: var(--guinda);
+        }
+
+        body.dark-mode .frase-motivacional {
+            color: #E8A0B0;
+        }
+
+        body.dark-mode .lema {
+            color: var(--text-muted);
+        }
+
+        body.dark-mode .facilitador {
+            background: var(--bg-secondary);
+        }
+
+        body.dark-mode .facilitador .nombre {
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .facilitador .cargo {
+            color: var(--text-muted);
+        }
+
+        body.dark-mode .year {
+            color: var(--text-muted);
+        }
+
+        /* Formularios en modo oscuro */
+        body.dark-mode .form-group label {
+            color: var(--text-secondary);
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select {
+            background: var(--bg-secondary);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .form-group input:focus,
+        body.dark-mode .form-group select:focus {
+            border-color: #E8A0B0;
+        }
+
+        body.dark-mode .form-group select option {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        /* Modal en modo oscuro */
+        body.dark-mode .modal-content {
+            background: var(--bg-card);
+        }
+
+        body.dark-mode .modal-title {
+            color: #E8A0B0;
+        }
+
+        body.dark-mode .modal-close {
+            color: var(--text-muted);
+        }
+
+        body.dark-mode .modal-close:hover {
+            color: #E8A0B0;
+        }
+
+        /* Listas */
+        body.dark-mode .lista-simple li {
+            border-bottom-color: var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        body.dark-mode .lista-simple li::before {
+            color: #E8A0B0;
+        }
+
+        /* WhatsApp badge en modo oscuro */
+        body.dark-mode .participante-modulo {
+            background: var(--guinda);
+        }
+
+        body.dark-mode .participante-modulo[style*="background: #E0E0E0"] {
+            background: var(--bg-secondary) !important;
+            color: var(--text-muted) !important;
+        }
+
+        /* Toggle de Modo Oscuro */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 999;
+            background: var(--guinda);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(139, 21, 56, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(139, 21, 56, 0.4);
+        }
+
+        .theme-toggle .icon {
+            font-size: 1.1rem;
+        }
+
+        /* Dashboard de Estadísticas */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            border-left: 4px solid var(--guinda);
+            transition: transform 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .dashboard-card.highlight {
+            background: linear-gradient(135deg, var(--guinda) 0%, var(--guinda-dark) 100%);
+            color: white;
+            border-left: none;
+        }
+
+        .dashboard-card.highlight .dashboard-value {
+            color: white;
+        }
+
+        .dashboard-card.highlight .dashboard-label {
+            color: rgba(255,255,255,0.85);
+        }
+
+        .dashboard-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--guinda);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .dashboard-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .dashboard-sublabel {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        /* Gráfico de Módulos */
+        .modulos-progress-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+        }
+
+        .modulos-progress-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--guinda);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modulo-progress-item {
+            margin-bottom: 15px;
+        }
+
+        .modulo-progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .modulo-progress-name {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .modulo-progress-percent {
+            color: var(--guinda);
+            font-weight: 600;
+        }
+
+        .modulo-progress-bar {
+            height: 8px;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .modulo-progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .modulo-progress-fill.m1 { background: #8B1538; }
+        .modulo-progress-fill.m2 { background: #A91D47; }
+        .modulo-progress-fill.m3 { background: #C41E3A; }
+        .modulo-progress-fill.m4 { background: #D4456A; }
+        .modulo-progress-fill.m5 { background: #E8728C; }
+
+        /* Próxima Sesión Destacada */
+        .proxima-sesion-card {
+            background: linear-gradient(135deg, #FDF5F7 0%, #FFFFFF 100%);
+            border: 2px solid var(--guinda);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        body.dark-mode .proxima-sesion-card {
+            background: linear-gradient(135deg, #2D1F2F 0%, var(--bg-card) 100%);
+        }
+
+        .proxima-sesion-icon {
+            font-size: 3rem;
+        }
+
+        .proxima-sesion-info {
+            flex: 1;
+        }
+
+        .proxima-sesion-label {
+            font-size: 0.85rem;
+            color: var(--guinda);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .proxima-sesion-titulo {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+        }
+
+        .proxima-sesion-fecha {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Responsive del dashboard */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .theme-toggle span:not(.icon) {
+                display: none;
+            }
+
+            .proxima-sesion-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, var(--gris-claro) 0%, var(--blanco) 50%, var(--gris-claro) 100%);
+            color: var(--gris-oscuro);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid var(--guinda);
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--gris-oscuro);
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo-container img {
+            max-width: 150px;
+            height: auto;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: var(--guinda);
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            color: var(--gris-medio);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .header .institution {
+            font-size: 0.9rem;
+            color: var(--gris-oscuro);
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* Tabs Navigation */
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 25px;
+            background: var(--blanco);
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 15px;
+            background: var(--gris-claro);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gris-oscuro);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tab-btn:hover {
+            background: #E8E8E8;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--guinda) 0%, var(--guinda-dark) 100%);
+            color: var(--blanco);
+        }
+
+        .tab-btn .icon {
+            font-size: 1.1rem;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sections */
+        .section {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--guinda);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--guinda);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--guinda) 0%, var(--guinda-dark) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            font-size: 0.95rem;
+        }
+
+        .section p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        /* Módulos Expandibles */
+        .modulo-card {
+            background: var(--gris-claro);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid #E0E0E0;
+            transition: all 0.3s ease;
+        }
+
+        .modulo-card:hover {
+            border-color: var(--guinda);
+        }
+
+        .modulo-header {
+            padding: 18px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--blanco);
+            transition: background 0.3s ease;
+        }
+
+        .modulo-header:hover {
+            background: #FDF5F7;
+        }
+
+        .modulo-numero {
+            background: var(--guinda);
+            color: var(--blanco);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .modulo-info {
+            flex: 1;
+        }
+
+        .modulo-info h4 {
+            color: var(--negro);
+            font-size: 1.05rem;
+            margin-bottom: 3px;
+        }
+
+        .modulo-info .duracion {
+            font-size: 0.85rem;
+            color: var(--gris-medio);
+        }
+
+        .modulo-toggle {
+            font-size: 1.2rem;
+            color: var(--guinda);
+            transition: transform 0.3s ease;
+        }
+
+        .modulo-card.open .modulo-toggle {
+            transform: rotate(180deg);
+        }
+
+        .modulo-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: var(--gris-claro);
+        }
+
+        .modulo-card.open .modulo-content {
+            max-height: 1000px;
+        }
+
+        .modulo-inner {
+            padding: 20px;
+            border-top: 1px dashed #D0D0D0;
+        }
+
+        .subtemas-list {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .subtemas-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--gris-oscuro);
+        }
+
+        .subtemas-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--guinda);
+        }
+
+        .lecturas-box {
+            background: var(--blanco);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .lecturas-box h5 {
+            color: var(--guinda);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .lecturas-box ul {
+            list-style: none;
+            font-size: 0.9rem;
+        }
+
+        .lecturas-box li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .lecturas-box li::before {
+            content: '📖';
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+        }
+
+        /* Calendario */
+        .calendario-container {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .calendario-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendario-header h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--guinda);
+        }
+
+        .leyenda {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+        }
+
+        .leyenda-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .leyenda-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .leyenda-dot.completado { background: var(--verde-completado); }
+        .leyenda-dot.pendiente { background: var(--amarillo-pendiente); }
+        .leyenda-dot.programado { background: var(--guinda); }
+
+        .sesiones-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sesion-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: var(--gris-claro);
+            border-radius: 10px;
+            border-left: 4px solid var(--guinda);
+            transition: all 0.3s ease;
+        }
+
+        .sesion-item:hover {
+            background: #FDF5F7;
+        }
+
+        .sesion-item.completada {
+            border-left-color: var(--verde-completado);
+            opacity: 0.8;
+        }
+
+        .sesion-item.completada .sesion-titulo {
+            text-decoration: line-through;
+        }
+
+        .sesion-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--guinda);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .sesion-checkbox.checked {
+            background: var(--verde-completado);
+            border-color: var(--verde-completado);
+            color: white;
+        }
+
+        .sesion-fecha {
+            min-width: 140px;
+            font-weight: 600;
+            color: var(--guinda);
+        }
+
+        .sesion-info {
+            flex: 1;
+        }
+
+        .sesion-titulo {
+            font-weight: 600;
+            color: var(--negro);
+        }
+
+        .sesion-modulo {
+            font-size: 0.85rem;
+            color: var(--gris-medio);
+        }
+
+        /* Participantes */
+        .participantes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .participante-card {
+            background: var(--gris-claro);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .participante-card.empty {
+            border: 2px dashed #D0D0D0;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .participante-card.empty:hover {
+            border-color: var(--guinda);
+            background: #FDF5F7;
+        }
+
+        .add-participante {
+            text-align: center;
+            color: var(--gris-medio);
+        }
+
+        .add-participante .icon {
+            font-size: 2rem;
+            color: var(--guinda);
+            margin-bottom: 5px;
+        }
+
+        .participante-nombre {
+            font-weight: 600;
+            color: var(--negro);
+            margin-bottom: 5px;
+        }
+
+        .participante-cargo {
+            font-size: 0.85rem;
+            color: var(--gris-medio);
+            margin-bottom: 8px;
+        }
+
+        .participante-modulo {
+            background: var(--guinda);
+            color: var(--blanco);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        /* Recursos */
+        .recursos-categoria {
+            margin-bottom: 25px;
+        }
+
+        .recursos-categoria h4 {
+            color: var(--guinda);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--gris-claro);
+        }
+
+        .recurso-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            background: var(--gris-claro);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .recurso-item:hover {
+            background: #E8E8E8;
+        }
+
+        .recurso-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--guinda);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .recurso-info h5 {
+            color: var(--negro);
+            margin-bottom: 3px;
+        }
+
+        .recurso-info p {
+            font-size: 0.85rem;
+            color: var(--gris-medio);
+            margin: 0;
+        }
+
+        /* Fase 2 */
+        .fase2-timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-top: 20px;
+        }
+
+        .fase2-timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--guinda), var(--guinda-light));
+            border-radius: 3px;
+        }
+
+        .fase2-item {
+            position: relative;
+            padding: 20px;
+            background: var(--gris-claro);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            margin-left: 15px;
+        }
+
+        .fase2-item::before {
+            content: '';
+            position: absolute;
+            left: -23px;
+            top: 25px;
+            width: 14px;
+            height: 14px;
+            background: var(--guinda);
+            border-radius: 50%;
+            border: 3px solid var(--blanco);
+        }
+
+        .fase2-item h4 {
+            color: var(--guinda);
+            margin-bottom: 8px;
+        }
+
+        .fase2-item p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .target-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .target-badge {
+            background: var(--blanco);
+            border: 1px solid var(--guinda);
+            color: var(--guinda);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--guinda);
+        }
+
+        .frase-motivacional {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--guinda);
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .lema {
+            font-size: 0.95rem;
+            color: var(--gris-medio);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .facilitador {
+            background: var(--gris-claro);
+            display: inline-block;
+            padding: 18px 35px;
+            border-radius: 10px;
+        }
+
+        .facilitador p {
+            margin: 0;
+        }
+
+        .facilitador .nombre {
+            font-weight: 700;
+            color: var(--negro);
+            font-size: 1.05rem;
+        }
+
+        .facilitador .cargo {
+            color: var(--gris-medio);
+            font-size: 0.9rem;
+        }
+
+        .year {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: var(--gris-medio);
+        }
+
+        /* Barra de Progreso */
+        .progress-container {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--guinda);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .progress-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--negro);
+            font-size: 1.05rem;
+        }
+
+        .progress-stats {
+            color: var(--gris-medio);
+            font-size: 0.95rem;
+        }
+
+        .progress-bar-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 12px;
+            background: var(--gris-claro);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--guinda) 0%, var(--acento-rojo) 100%);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-percentage {
+            font-weight: 700;
+            color: var(--guinda);
+            font-size: 1.1rem;
+            min-width: 50px;
+            text-align: right;
+        }
+
+        .progress-details {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .progress-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            color: var(--gris-oscuro);
+        }
+
+        .detail-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        .detail-icon.completed {
+            background: var(--verde-completado);
+            color: white;
+        }
+
+        .detail-icon.pending {
+            background: var(--gris-claro);
+            border: 2px solid var(--gris-medio);
+            color: var(--gris-medio);
+        }
+
+        .detail-icon.hours {
+            background: none;
+            font-size: 1rem;
+        }
+
+        /* Modal de Formulario */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--blanco);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gris-medio);
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--guinda);
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--guinda);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--gris-oscuro);
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Source Sans Pro', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--guinda);
+        }
+
+        .form-group select {
+            cursor: pointer;
+            background: white;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--guinda) 0%, var(--guinda-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 21, 56, 0.3);
+        }
+
+        /* Participante Card con datos */
+        .participante-card.filled {
+            background: var(--blanco);
+            border: 1px solid #E0E0E0;
+        }
+
+        .participante-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-action {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-edit {
+            background: var(--gris-claro);
+            color: var(--gris-oscuro);
+        }
+
+        .btn-edit:hover {
+            background: #E0E0E0;
+        }
+
+        .btn-delete {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .btn-delete:hover {
+            background: #ffcdd2;
+        }
+
+        /* Lista simple */
+        .lista-simple {
+            list-style: none;
+        }
+
+        .lista-simple li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            border-bottom: 1px dashed #E0E0E0;
+        }
+
+        .lista-simple li:last-child {
+            border-bottom: none;
+        }
+
+        .lista-simple li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--guinda);
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .tabs-nav {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .section {
+                padding: 20px 15px;
+            }
+
+            .sesion-item {
+                flex-wrap: wrap;
+            }
+
+            .sesion-fecha {
+                min-width: 100%;
+                margin-bottom: 5px;
+            }
+
+            .participantes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print */
+        @media print {
+            .tabs-nav { display: none; }
+            .tab-content { display: block !important; }
+            .section { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón Toggle Modo Oscuro -->
+    <button class="theme-toggle" onclick="toggleDarkMode()">
+        <span class="icon" id="theme-icon">🌙</span>
+        <span id="theme-text">Modo Oscuro</span>
+    </button>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <img src="logo_unidad.png" alt="Logo Unidad de Flagrancia">
+            </div>
+            <h1>Escuela de Flagrancia</h1>
+            <p class="subtitle">Programa de Autocapacitación y Fortalecimiento de Capacidades</p>
+            <p class="institution">Unidad de Flagrancia — Corte Superior de Justicia de Arequipa</p>
+        </header>
+
+        <!-- Barra de Progreso General -->
+        <div class="progress-container">
+            <div class="progress-header">
+                <div class="progress-title">
+                    <span class="icon">📊</span>
+                    <span>Progreso del Programa</span>
+                </div>
+                <div class="progress-stats">
+                    <span id="sesiones-completadas">0</span> de <span id="total-sesiones">18</span> sesiones
+                </div>
+            </div>
+            <div class="progress-bar-wrapper">
+                <div class="progress-bar" id="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="progress-percentage" id="progress-percentage">0%</span>
+            </div>
+            <div class="progress-details">
+                <div class="progress-detail-item">
+                    <span class="detail-icon completed">✓</span>
+                    <span id="completadas-count">0</span> Completadas
+                </div>
+                <div class="progress-detail-item">
+                    <span class="detail-icon pending">○</span>
+                    <span id="pendientes-count">18</span> Pendientes
+                </div>
+                <div class="progress-detail-item">
+                    <span class="detail-icon hours">⏱️</span>
+                    <span id="horas-count">0</span> hrs estimadas
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" onclick="showTab('inicio')">
+                <span class="icon">🏠</span> Inicio
+            </button>
+            <button class="tab-btn" onclick="showTab('dashboard')">
+                <span class="icon">📊</span> Dashboard
+            </button>
+            <button class="tab-btn" onclick="showTab('modulos')">
+                <span class="icon">📚</span> Módulos
+            </button>
+            <button class="tab-btn" onclick="showTab('calendario')">
+                <span class="icon">📅</span> Calendario
+            </button>
+            <button class="tab-btn" onclick="showTab('participantes')">
+                <span class="icon">👥</span> Participantes
+            </button>
+            <button class="tab-btn" onclick="showTab('recursos')">
+                <span class="icon">📂</span> Recursos
+            </button>
+            <button class="tab-btn" onclick="showTab('fase2')">
+                <span class="icon">🔮</span> Fase 2
+            </button>
+        </nav>
+
+        <!-- TAB: INICIO -->
+        <div id="inicio" class="tab-content active">
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="icon">📋</span>
+                    Presentación
+                </h2>
+                <p>La <strong>Escuela de Flagrancia</strong> nace como una iniciativa de autocapacitación dirigida al equipo de la Unidad de Flagrancia de la Corte Superior de Justicia de Arequipa.</p>
+                <p>Reconocemos que la exigencia de nuestro trabajo es diaria y de alta intensidad. Por ello, este espacio busca fortalecer nuestras capacidades, unificar criterios y aprender unos de otros de forma proactiva y colaborativa.</p>
+                <p>La idea central es construir conocimiento colectivo a través del debate, análisis y discusión de los temas clave que enfrentamos en nuestra labor diaria, con miras a convertirnos en referentes de excelencia en el sistema de flagrancia delictiva.</p>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="icon">🎯</span>
+                    Objetivo
+                </h2>
+                <p>Crear un espacio de aprendizaje continuo donde los integrantes de la Unidad de Flagrancia puedan:</p>
+                <ul class="lista-simple">
+                    <li>Profundizar en el marco normativo y jurisprudencial de la flagrancia delictiva</li>
+                    <li>Desarrollar habilidades de litigación oral estratégica</li>
+                    <li>Unificar criterios de actuación y decisión</li>
+                    <li>Fortalecer el trabajo en equipo y la excelencia profesional</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="icon">⚙️</span>
+                    Metodología de Trabajo
+                </h2>
+                <p>El programa se desarrollará bajo un enfoque de <strong>mentoría colaborativa</strong>, donde cada participante aporta desde su experiencia y conocimiento.</p>
+                <ul class="lista-simple">
+                    <li><strong>Facilitador-Coordinador:</strong> Guía las sesiones y propone estructura temática</li>
+                    <li><strong>Participación activa:</strong> Todos aportan casos, dudas y soluciones</li>
+                    <li><strong>Debate constructivo:</strong> Análisis crítico de normas, jurisprudencia y casos reales</li>
+                    <li><strong>Reuniones semanales:</strong> Miércoles por la tarde (fuera del horario laboral)</li>
+                    <li><strong>Duración:</strong> 30 minutos a 1 hora por sesión</li>
+                    <li><strong>Modalidad:</strong> Presencial (excepcionalmente virtual o mixta)</li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- TAB: DASHBOARD -->
+        <div id="dashboard" class="tab-content">
+            <!-- Próxima Sesión Destacada -->
+            <div class="proxima-sesion-card" id="proxima-sesion-card">
+                <div class="proxima-sesion-icon">🎯</div>
+                <div class="proxima-sesion-info">
+                    <div class="proxima-sesion-label">Próxima Sesión</div>
+                    <div class="proxima-sesion-titulo" id="proxima-titulo">Cargando...</div>
+                    <div class="proxima-sesion-fecha" id="proxima-fecha"></div>
+                </div>
+            </div>
+
+            <!-- Tarjetas de Estadísticas -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card highlight">
+                    <div class="dashboard-icon">📈</div>
+                    <div class="dashboard-value" id="dash-porcentaje">0%</div>
+                    <div class="dashboard-label">Progreso Total</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">✅</div>
+                    <div class="dashboard-value" id="dash-completadas">0</div>
+                    <div class="dashboard-label">Sesiones Completadas</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">⏳</div>
+                    <div class="dashboard-value" id="dash-pendientes">18</div>
+                    <div class="dashboard-label">Sesiones Pendientes</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">⏱️</div>
+                    <div class="dashboard-value" id="dash-horas">0</div>
+                    <div class="dashboard-label">Horas Capacitación</div>
+                    <div class="dashboard-sublabel">Estimadas completadas</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">👥</div>
+                    <div class="dashboard-value" id="dash-participantes">1</div>
+                    <div class="dashboard-label">Participantes</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">📚</div>
+                    <div class="dashboard-value">5</div>
+                    <div class="dashboard-label">Módulos Temáticos</div>
+                </div>
+            </div>
+
+            <!-- Progreso por Módulo -->
+            <div class="modulos-progress-section">
+                <h3 class="modulos-progress-title">
+                    <span>📊</span> Avance por Módulo
+                </h3>
+                
+                <div class="modulo-progress-item">
+                    <div class="modulo-progress-header">
+                        <span class="modulo-progress-name">Módulo 1 - Protocolo Interinstitucional</span>
+                        <span class="modulo-progress-percent" id="m1-percent">0%</span>
+                    </div>
+                    <div class="modulo-progress-bar">
+                        <div class="modulo-progress-fill m1" id="m1-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="modulo-progress-item">
+                    <div class="modulo-progress-header">
+                        <span class="modulo-progress-name">Módulo 2 - Ley N° 32348</span>
+                        <span class="modulo-progress-percent" id="m2-percent">0%</span>
+                    </div>
+                    <div class="modulo-progress-bar">
+                        <div class="modulo-progress-fill m2" id="m2-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="modulo-progress-item">
+                    <div class="modulo-progress-header">
+                        <span class="modulo-progress-name">Módulo 3 - Ley N° 32130</span>
+                        <span class="modulo-progress-percent" id="m3-percent">0%</span>
+                    </div>
+                    <div class="modulo-progress-bar">
+                        <div class="modulo-progress-fill m3" id="m3-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="modulo-progress-item">
+                    <div class="modulo-progress-header">
+                        <span class="modulo-progress-name">Módulo 4 - Sentencia TC 150/2025</span>
+                        <span class="modulo-progress-percent" id="m4-percent">0%</span>
+                    </div>
+                    <div class="modulo-progress-bar">
+                        <div class="modulo-progress-fill m4" id="m4-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="modulo-progress-item">
+                    <div class="modulo-progress-header">
+                        <span class="modulo-progress-name">Módulo 5 - Acuerdos Plenarios y Casaciones</span>
+                        <span class="modulo-progress-percent" id="m5-percent">0%</span>
+                    </div>
+                    <div class="modulo-progress-bar">
+                        <div class="modulo-progress-fill m5" id="m5-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen de Estado -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="icon">📋</span>
+                    Resumen Ejecutivo
+                </h2>
+                <p id="resumen-texto">El programa de la Escuela de Flagrancia está por iniciar. La primera sesión está programada para el lunes 05 de enero de 2026.</p>
+            </section>
+        </div>
+
+        <!-- TAB: MÓDULOS -->
+        <div id="modulos" class="tab-content">
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="icon">📚</span>
+                    Módulos Temáticos
+                </h2>
+                <p>Los siguientes módulos se desarrollarán progresivamente según las necesidades y avance del grupo. Haz clic en cada módulo para ver el detalle:</p>
+            </section>
+
+            <!-- Módulo 1 -->
+            <div class="modulo-card" onclick="toggleModulo(this)">
+                <div class="modulo-header">
+                    <span class="modulo-numero">1</span>
+                    <div class="modulo-info">
+                        <h4>Protocolo de Actuación Interinstitucional</h4>
+                        <span class="duracion">⏱️ Estimado: 2-3 sesiones</span>
+                    </div>
+                    <span class="modulo-toggle">▼</span>
+                </div>
+                <div class="modulo-content">
+                    <div class="modulo-inner">
+                        <h5 style="color: var(--guinda); margin-bottom: 10px;">Sub-temas:</h5>
+                        <ul class="subtemas-list">
+                            <li>Roles y funciones de cada institución (PJ, MP, PNP)</li>
+                            <li>Flujo del proceso en flagrancia delictiva</li>
+                            <li>Plazos y coordinación interinstitucional</li>
+                            <li>Problemas comunes y soluciones prácticas</li>
+                        </ul>
+                        <div class="lecturas-box">
+                            <h5>📖 Normativa de referencia:</h5>
+                            <ul>
+                                <li>Protocolo de Actuación Interinstitucional de las Unidades de Flagrancia</li>
+                                <li>Directivas del Poder Judicial sobre coordinación interinstitucional</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 2 -->
+            <div class="modulo-card" onclick="toggleModulo(this)">
+                <div class="modulo-header">
+                    <span class="modulo-numero">2</span>
+                    <div class="modulo-info">
+                        <h4>Ley N° 32348 - Sistema Especializado en Flagrancia</h4>
+                        <span class="duracion">⏱️ Estimado: 3-4 sesiones</span>
+                    </div>
+                    <span class="modulo-toggle">▼</span>
+                </div>
+                <div class="modulo-content">
+                    <div class="modulo-inner">
+                        <h5 style="color: var(--guinda); margin-bottom: 10px;">Sub-temas:</h5>
+                        <ul class="subtemas-list">
+                            <li>Estructura del Sistema Nacional de Justicia Especializado en Flagrancia</li>
+                            <li>Principios rectores: unidad, autonomía, eficacia, celeridad</li>
+                            <li>Consejo Nacional y Comités Distritales</li>
+                            <li>Competencias y procedimientos especiales</li>
+                            <li>Implementación de Unidades de Flagrancia a nivel nacional</li>
+                        </ul>
+                        <div class="lecturas-box">
+                            <h5>📖 Normativa de referencia:</h5>
+                            <ul>
+                                <li>Ley N° 32348 (publicada 23/05/2025)</li>
+                                <li>Modificaciones a los arts. 260, 263, 264, 350, 447 y 468 del NCPP</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 3 -->
+            <div class="modulo-card" onclick="toggleModulo(this)">
+                <div class="modulo-header">
+                    <span class="modulo-numero">3</span>
+                    <div class="modulo-info">
+                        <h4>Ley N° 32130 - Modificaciones al CPP</h4>
+                        <span class="duracion">⏱️ Estimado: 3-4 sesiones</span>
+                    </div>
+                    <span class="modulo-toggle">▼</span>
+                </div>
+                <div class="modulo-content">
+                    <div class="modulo-inner">
+                        <h5 style="color: var(--guinda); margin-bottom: 10px;">Sub-temas:</h5>
+                        <ul class="subtemas-list">
+                            <li>Principales modificaciones al Código Procesal Penal</li>
+                            <li>Impacto en la investigación fiscal</li>
+                            <li>Nuevos plazos y procedimientos</li>
+                            <li>Casos prácticos de aplicación</li>
+                        </ul>
+                        <div class="lecturas-box">
+                            <h5>📖 Normativa de referencia:</h5>
+                            <ul>
+                                <li>Ley N° 32130</li>
+                                <li>Decreto Legislativo N° 957 (NCPP) - texto actualizado</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 4 -->
+            <div class="modulo-card" onclick="toggleModulo(this)">
+                <div class="modulo-header">
+                    <span class="modulo-numero">4</span>
+                    <div class="modulo-info">
+                        <h4>Sentencia 150/2025 del Tribunal Constitucional</h4>
+                        <span class="duracion">⏱️ Estimado: 2 sesiones</span>
+                    </div>
+                    <span class="modulo-toggle">▼</span>
+                </div>
+                <div class="modulo-content">
+                    <div class="modulo-inner">
+                        <h5 style="color: var(--guinda); margin-bottom: 10px;">Sub-temas:</h5>
+                        <ul class="subtemas-list">
+                            <li>Antecedentes: Expedientes 00006-2024-PI/TC y 00014-2024-PI/TC</li>
+                            <li>Fundamentos del TC sobre constitucionalidad</li>
+                            <li>Ratio decidendi y obiter dicta</li>
+                            <li>Implicancias prácticas para la Unidad de Flagrancia</li>
+                        </ul>
+                        <div class="lecturas-box">
+                            <h5>📖 Normativa de referencia:</h5>
+                            <ul>
+                                <li>Sentencia 150/2025 del TC (texto completo)</li>
+                                <li>Ley N° 32130 (norma cuestionada)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 5 -->
+            <div class="modulo-card" onclick="toggleModulo(this)">
+                <div class="modulo-header">
+                    <span class="modulo-numero">5</span>
+                    <div class="modulo-info">
+                        <h4>Acuerdos Plenarios y Casaciones Emblemáticas</h4>
+                        <span class="duracion">⏱️ Estimado: 4-5 sesiones</span>
+                    </div>
+                    <span class="modulo-toggle">▼</span>
+                </div>
+                <div class="modulo-content">
+                    <div class="modulo-inner">
+                        <h5 style="color: var(--guinda); margin-bottom: 10px;">Sub-temas:</h5>
+                        <ul class="subtemas-list">
+                            <li>Acuerdo Plenario Extraordinario N° 2-2016/CIJ-116 (Proceso inmediato)</li>
+                            <li>Jurisprudencia sobre flagrancia estricta, cuasiflagrancia y flagrancia presunta</li>
+                            <li>Casaciones relevantes en materia de proceso inmediato</li>
+                            <li>Criterios vinculantes del TC sobre detención y flagrancia</li>
+                            <li>Análisis de casos emblemáticos</li>
+                        </ul>
+                        <div class="lecturas-box">
+                            <h5>📖 Jurisprudencia clave:</h5>
+                            <ul>
+                                <li>Acuerdo Plenario Extraordinario N° 2-2016/CIJ-116</li>
+                                <li>STC 3325-2008-HC/TC, STC 5423-2008-HC/TC</li>
+                                <li>STC 2096-2004-HC/TC (flagrancia y libertad)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                    </div>
+
+        <!-- TAB: CALENDARIO -->
+        <div id="calendario" class="tab-content">
+            <div class="calendario-container">
+                <div class="calendario-header">
+                    <h3>📅 Programación de Sesiones - 2026</h3>
+                    <div class="leyenda">
+                        <div class="leyenda-item">
+                            <span class="leyenda-dot completado"></span>
+                            <span>Completado</span>
+                        </div>
+                        <div class="leyenda-item">
+                            <span class="leyenda-dot pendiente"></span>
+                            <span>En curso</span>
+                        </div>
+                        <div class="leyenda-item">
+                            <span class="leyenda-dot programado"></span>
+                            <span>Programado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="margin-bottom: 20px; color: var(--gris-medio);">
+                    <strong>Nota:</strong> Las fechas son referenciales y flexibles. Haz clic en el checkbox para marcar como completada.
+                </p>
+
+                <div class="sesiones-list">
+                    <!-- Sesión Inaugural -->
+                    <div class="sesion-item" id="sesion-0">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-0')"></div>
+                        <div class="sesion-fecha">📍 Lun. 05/01/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Reunión Inaugural</div>
+                            <div class="sesion-modulo">Definición de metodología y primeros temas</div>
+                        </div>
+                    </div>
+
+                    <!-- Módulo 1: Protocolo (2-3 sesiones) -->
+                    <div class="sesion-item" id="sesion-1">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-1')"></div>
+                        <div class="sesion-fecha">📅 Mié. 08/01/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 1 - Sesión 1</div>
+                            <div class="sesion-modulo">Protocolo Interinstitucional: Roles y funciones</div>
+                        </div>
+                    </div>
+
+                    <div class="sesion-item" id="sesion-2">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-2')"></div>
+                        <div class="sesion-fecha">📅 Mié. 15/01/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 1 - Sesión 2</div>
+                            <div class="sesion-modulo">Protocolo Interinstitucional: Flujo del proceso y plazos</div>
+                        </div>
+                    </div>
+
+                    <div class="sesion-item" id="sesion-3">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-3')"></div>
+                        <div class="sesion-fecha">📅 Mié. 22/01/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 1 - Sesión 3</div>
+                            <div class="sesion-modulo">Protocolo Interinstitucional: Problemas y soluciones</div>
+                        </div>
+                    </div>
+
+                    <!-- Módulo 2: Ley 32348 (3-4 sesiones) -->
+                    <div class="sesion-item" id="sesion-4">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-4')"></div>
+                        <div class="sesion-fecha">📅 Mié. 29/01/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 2 - Sesión 1</div>
+                            <div class="sesion-modulo">Ley N° 32348: Estructura del sistema</div>
+                        </div>
+                    </div>
+
+                    <div class="sesion-item" id="sesion-5">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-5')"></div>
+                        <div class="sesion-fecha">📅 Mié. 05/02/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 2 - Sesión 2</div>
+                            <div class="sesion-modulo">Ley N° 32348: Principios rectores y competencias</div>
+                        </div>
+                    </div>
+
+                    <div class="sesion-item" id="sesion-6">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-6')"></div>
+                        <div class="sesion-fecha">📅 Mié. 12/02/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 2 - Sesión 3</div>
+                            <div class="sesion-modulo">Ley N° 32348: Procedimientos especiales</div>
+                        </div>
+                    </div>
+
+                    <div class="sesion-item" id="sesion-7">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-7')"></div>
+                        <div class="sesion-fecha">📅 Mié. 19/02/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 2 - Sesión 4</div>
+                            <div class="sesion-modulo">Ley N° 32348: Modificaciones al NCPP</div>
+                        </div>
+                    </div>
+
+                    <!-- Módulo 3: Ley 32130 (3-4 sesiones) -->
+                    <div class="sesion-item" id="sesion-8">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-8')"></div>
+                        <div class="sesion-fecha">📅 Mié. 26/02/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 3 - Sesión 1</div>
+                            <div class="sesion-modulo">Ley N° 32130: Principales modificaciones</div>
+                        </div>
+                    </div>
+
+                    <div class="sesion-item" id="sesion-9">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-9')"></div>
+                        <div class="sesion-fecha">📅 Mié. 05/03/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 3 - Sesión 2</div>
+                            <div class="sesion-modulo">Ley N° 32130: Impacto en la investigación</div>
+                        </div>
+                    </div>
+
+                    <div class="sesion-item" id="sesion-10">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-10')"></div>
+                        <div class="sesion-fecha">📅 Mié. 12/03/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 3 - Sesión 3</div>
+                            <div class="sesion-modulo">Ley N° 32130: Casos prácticos</div>
+                        </div>
+                    </div>
+
+                    <!-- Módulo 4: Sentencia TC (2 sesiones) -->
+                    <div class="sesion-item" id="sesion-11">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-11')"></div>
+                        <div class="sesion-fecha">📅 Mié. 19/03/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 4 - Sesión 1</div>
+                            <div class="sesion-modulo">Sentencia 150/2025: Antecedentes y fundamentos</div>
+                        </div>
+                    </div>
+
+                    <div class="sesion-item" id="sesion-12">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-12')"></div>
+                        <div class="sesion-fecha">📅 Mié. 26/03/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 4 - Sesión 2</div>
+                            <div class="sesion-modulo">Sentencia 150/2025: Implicancias prácticas</div>
+                        </div>
+                    </div>
+
+                    <!-- Módulo 5: Acuerdos Plenarios (4-5 sesiones) -->
+                    <div class="sesion-item" id="sesion-13">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-13')"></div>
+                        <div class="sesion-fecha">📅 Mié. 02/04/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 5 - Sesión 1</div>
+                            <div class="sesion-modulo">Acuerdo Plenario 2-2016/CIJ-116</div>
+                        </div>
+                    </div>
+
+                    <div class="sesion-item" id="sesion-14">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-14')"></div>
+                        <div class="sesion-fecha">📅 Mié. 09/04/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 5 - Sesión 2</div>
+                            <div class="sesion-modulo">Tipos de flagrancia en la jurisprudencia</div>
+                        </div>
+                    </div>
+
+                    <div class="sesion-item" id="sesion-15">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-15')"></div>
+                        <div class="sesion-fecha">📅 Mié. 16/04/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 5 - Sesión 3</div>
+                            <div class="sesion-modulo">Casaciones emblemáticas</div>
+                        </div>
+                    </div>
+
+                    <div class="sesion-item" id="sesion-16">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-16')"></div>
+                        <div class="sesion-fecha">📅 Mié. 23/04/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Módulo 5 - Sesión 4</div>
+                            <div class="sesion-modulo">Criterios del TC y análisis de casos</div>
+                        </div>
+                    </div>
+
+                    <div class="sesion-item" id="sesion-17">
+                        <div class="sesion-checkbox" onclick="toggleSesion(event, 'sesion-17')"></div>
+                        <div class="sesion-fecha">📅 Mié. 30/04/2026</div>
+                        <div class="sesion-info">
+                            <div class="sesion-titulo">Sesión de Cierre</div>
+                            <div class="sesion-modulo">Evaluación del programa y planificación Fase 2</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: PARTICIPANTES -->
+        <div id="participantes" class="tab-content">
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="icon">👥</span>
+                    Equipo de la Escuela de Flagrancia
+                </h2>
+                <p>Lista de participantes comprometidos con el programa de autocapacitación. Haz clic en "Agregar Participante" para registrar nuevos miembros.</p>
+            </section>
+
+            <div class="participantes-grid" id="participantes-grid">
+                <!-- Facilitador (fijo) -->
+                <div class="participante-card" style="border: 2px solid var(--guinda); background: #FDF5F7;">
+                    <div class="participante-nombre">👨‍⚖️ Walter Marroquín Aranzamendi</div>
+                    <div class="participante-cargo">Juez Coordinador</div>
+                    <span class="participante-modulo">Facilitador General</span>
+                </div>
+
+                <!-- Los participantes dinámicos se agregarán aquí -->
+            </div>
+
+            <!-- Botón para agregar participante -->
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-submit" style="max-width: 300px;" onclick="openModal()">
+                    ➕ Agregar Participante
+                </button>
+            </div>
+
+            <section class="section" style="margin-top: 25px;">
+                <h2 class="section-title">
+                    <span class="icon">💬</span>
+                    Contacto
+                </h2>
+                <p>Para sumarte a la Escuela de Flagrancia, manifiesta tu interés en el <strong>Grupo de WhatsApp</strong> que se creará con los interesados después de la reunión inaugural.</p>
+                <div style="background: #25D366; color: white; padding: 15px 25px; border-radius: 30px; display: inline-flex; align-items: center; gap: 10px; margin-top: 10px;">
+                    <span style="font-size: 1.3rem;">💬</span>
+                    <span style="font-weight: 600;">Grupo WhatsApp — Escuela de Flagrancia</span>
+                </div>
+            </section>
+        </div>
+
+        <!-- Modal para agregar/editar participante -->
+        <div class="modal-overlay" id="modal-participante">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeModal()">×</button>
+                <h3 class="modal-title" id="modal-title">Agregar Participante</h3>
+                
+                <form id="form-participante" onsubmit="guardarParticipante(event)">
+                    <input type="hidden" id="participante-id" value="">
+                    
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" required placeholder="Ej: María García López">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cargo">Cargo *</label>
+                        <select id="cargo" required>
+                            <option value="">Seleccionar cargo...</option>
+                            <option value="Juez">Juez</option>
+                            <option value="Juez Supernumerario">Juez Supernumerario</option>
+                            <option value="Asistente de Juez">Asistente de Juez</option>
+                            <option value="Especialista Legal">Especialista Legal</option>
+                            <option value="Secretario Judicial">Secretario Judicial</option>
+                            <option value="Técnico Judicial">Técnico Judicial</option>
+                            <option value="Personal Administrativo">Personal Administrativo</option>
+                            <option value="Practicante">Practicante</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="modulo">Módulo asignado</label>
+                        <select id="modulo">
+                            <option value="">Sin asignar</option>
+                            <option value="Módulo 1">Módulo 1 - Protocolo Interinstitucional</option>
+                            <option value="Módulo 2">Módulo 2 - Ley N° 32348</option>
+                            <option value="Módulo 3">Módulo 3 - Ley N° 32130</option>
+                            <option value="Módulo 4">Módulo 4 - Sentencia TC 150/2025</option>
+                            <option value="Módulo 5">Módulo 5 - Acuerdos Plenarios y Casaciones</option>
+                            <option value="Apoyo General">Apoyo General</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        💾 Guardar Participante
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- TAB: RECURSOS -->
+        <div id="recursos" class="tab-content">
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="icon">📂</span>
+                    Biblioteca de Recursos
+                </h2>
+                <p>Materiales de apoyo, lecturas recomendadas y normativa de referencia para el programa.</p>
+            </section>
+
+            <!-- Lecturas Recomendadas -->
+            <div class="section">
+                <div class="recursos-categoria">
+                    <h4>📖 Lecturas Recomendadas</h4>
+                    
+                    <div class="recurso-item">
+                        <div class="recurso-icon">📕</div>
+                        <div class="recurso-info">
+                            <h5>Detención policial en flagrancia y proceso inmediato</h5>
+                            <p>Giammpol Eliseo Taboada Pilco — Editorial LP, 2024</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">📕</div>
+                        <div class="recurso-info">
+                            <h5>El Proceso Penal Inmediato en Casos de Flagrancia Delictiva</h5>
+                            <p>James Reátegui Sánchez & Rolando Reátegui Lozano</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artículos Académicos -->
+                <div class="recursos-categoria">
+                    <h4>📄 Artículos Académicos (Perú, Ecuador, México, Costa Rica)</h4>
+                    
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🇵🇪</div>
+                        <div class="recurso-info">
+                            <h5>Evaluación de la eficiencia del proceso inmediato en casos de flagrancia delictiva en Perú</h5>
+                            <p>Chicoma, Urbina & Gurreonero (2024) — Revista DERECHO UCT</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🇵🇪</div>
+                        <div class="recurso-info">
+                            <h5>Las Unidades de Flagrancia en el Perú: apuntes sobre su necesidad y utilidad</h5>
+                            <p>Fuentes (2022) — Revista Oficial del Poder Judicial, Scielo</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🇵🇪</div>
+                        <div class="recurso-info">
+                            <h5>Aplicación del proceso inmediato por flagrancia delictiva y vulneración del derecho de defensa</h5>
+                            <p>Dialnet (2024) — Revista Regunt, Vol. 4, No. 1</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🇪🇨</div>
+                        <div class="recurso-info">
+                            <h5>La presunción de inocencia y la reforma sobre flagrancia en el artículo 527 del COIP</h5>
+                            <p>Coronel & Maldonado (2023) — Pol. Con., Ecuador</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🇪🇨</div>
+                        <div class="recurso-info">
+                            <h5>La Constitucionalidad de la reforma al procedimiento de la calificación de flagrancia</h5>
+                            <p>Moposita & Villalva (2024) — Código Científico Revista de Investigación</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🇲🇽</div>
+                        <div class="recurso-info">
+                            <h5>La flagrancia: una aproximación a sus límites y alcances desde los derechos humanos</h5>
+                            <p>Gutiérrez Melchor (2024) — Revista de la Facultad de Derecho de México, UNAM</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🇲🇽</div>
+                        <div class="recurso-info">
+                            <h5>Cuaderno de Jurisprudencia: Flagrancia - Sistematización de criterios hasta 2023</h5>
+                            <p>Suprema Corte de Justicia de la Nación — Centro de Estudios Constitucionales</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🇨🇷</div>
+                        <div class="recurso-info">
+                            <h5>Manual de Flagrancia y Justicia Restaurativa</h5>
+                            <p>Poder Judicial de Costa Rica — Escuela Judicial (2024)</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🇨🇷</div>
+                        <div class="recurso-info">
+                            <h5>Proceso abreviado y flagrancia en Costa Rica</h5>
+                            <p>Hernández Suárez (2014) — Revista de la Asociación de Ciencias Penales</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Normativa -->
+                <div class="recursos-categoria">
+                    <h4>⚖️ Normativa Básica de Referencia</h4>
+                    
+                    <div class="recurso-item">
+                        <div class="recurso-icon">📜</div>
+                        <div class="recurso-info">
+                            <h5>Ley N° 32348</h5>
+                            <p>Ley que crea el Sistema Nacional de Justicia Especializado en Flagrancia (23/05/2025)</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">📜</div>
+                        <div class="recurso-info">
+                            <h5>Ley N° 32130</h5>
+                            <p>Modificaciones al Código Procesal Penal</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">📜</div>
+                        <div class="recurso-info">
+                            <h5>Decreto Legislativo N° 957</h5>
+                            <p>Nuevo Código Procesal Penal — Artículos 259, 260, 263, 264, 446-448, 468</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">📜</div>
+                        <div class="recurso-info">
+                            <h5>Decreto Legislativo N° 1194</h5>
+                            <p>Regula el proceso inmediato en casos de flagrancia</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">📜</div>
+                        <div class="recurso-info">
+                            <h5>Constitución Política del Perú</h5>
+                            <p>Artículo 2° inciso 24, literal f (detención y flagrancia)</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">📜</div>
+                        <div class="recurso-info">
+                            <h5>Protocolo de Actuación Interinstitucional</h5>
+                            <p>Unidades de Flagrancia — Poder Judicial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jurisprudencia -->
+                <div class="recursos-categoria">
+                    <h4>⚖️ Jurisprudencia Vinculante</h4>
+                    
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🔨</div>
+                        <div class="recurso-info">
+                            <h5>Acuerdo Plenario Extraordinario N° 2-2016/CIJ-116</h5>
+                            <p>Proceso inmediato — Corte Suprema de Justicia</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🔨</div>
+                        <div class="recurso-info">
+                            <h5>Sentencia 150/2025 del Tribunal Constitucional</h5>
+                            <p>Expedientes 00006-2024-PI/TC y 00014-2024-PI/TC</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🔨</div>
+                        <div class="recurso-info">
+                            <h5>STC 2096-2004-HC/TC</h5>
+                            <p>Flagrancia y libertad personal</p>
+                        </div>
+                    </div>
+
+                    <div class="recurso-item">
+                        <div class="recurso-icon">🔨</div>
+                        <div class="recurso-info">
+                            <h5>STC 3325-2008-HC/TC y STC 5423-2008-HC/TC</h5>
+                            <p>Requisitos de la flagrancia delictiva</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="margin-top: 20px; font-style: italic; color: var(--gris-medio);">
+                    📌 <strong>Nota:</strong> Esta lista es básica y será complementada por el grupo según las necesidades de cada módulo.
+                </p>
+            </div>
+        </div>
+
+        <!-- TAB: FASE 2 -->
+        <div id="fase2" class="tab-content">
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="icon">🔮</span>
+                    Fase 2: Proyección Futura
+                </h2>
+                <p>Una vez consolidado el grupo y fortalecidas nuestras capacidades internas, la Escuela de Flagrancia tiene como visión expandir su alcance para capacitar a otros actores clave del sistema de justicia y seguridad ciudadana.</p>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="icon">🎯</span>
+                    Hoja de Ruta
+                </h2>
+                
+                <div class="fase2-timeline">
+                    <div class="fase2-item">
+                        <h4>Etapa 1: Consolidación Interna (Actual)</h4>
+                        <p>Fortalecer las capacidades del equipo de la Unidad de Flagrancia a través del programa de autocapacitación.</p>
+                        <div class="target-badges">
+                            <span class="target-badge">👨‍⚖️ Jueces</span>
+                            <span class="target-badge">👩‍💼 Personal Administrativo</span>
+                            <span class="target-badge">📝 Asistentes</span>
+                        </div>
+                    </div>
+
+                    <div class="fase2-item">
+                        <h4>Etapa 2: Capacitación a Serenazgo</h4>
+                        <p>Capacitar al personal de seguridad ciudadana en el correcto procedimiento de arresto ciudadano, preservación de evidencias y coordinación con la PNP.</p>
+                        <div class="target-badges">
+                            <span class="target-badge">🛡️ Serenazgo</span>
+                            <span class="target-badge">🏛️ Municipalidades</span>
+                        </div>
+                    </div>
+
+                    <div class="fase2-item">
+                        <h4>Etapa 3: Capacitación a la PNP</h4>
+                        <p>Fortalecer los conocimientos de la Policía Nacional del Perú en materia de flagrancia delictiva, detención legal y coordinación interinstitucional.</p>
+                        <div class="target-badges">
+                            <span class="target-badge">👮 Policía Nacional del Perú</span>
+                        </div>
+                    </div>
+
+                    <div class="fase2-item">
+                        <h4>Etapa 4: Capacitación al Ministerio Público</h4>
+                        <p>Generar espacios de diálogo y capacitación conjunta con fiscales para unificar criterios y mejorar la coordinación en casos de flagrancia.</p>
+                        <div class="target-badges">
+                            <span class="target-badge">⚖️ Ministerio Público</span>
+                            <span class="target-badge">👨‍💼 Fiscales</span>
+                        </div>
+                    </div>
+
+                    <div class="fase2-item">
+                        <h4>Etapa 5: Expansión Regional</h4>
+                        <p>Replicar el modelo de la Escuela de Flagrancia en otras Cortes Superiores de Justicia interesadas.</p>
+                        <div class="target-badges">
+                            <span class="target-badge">🏛️ Otras Cortes Superiores</span>
+                            <span class="target-badge">🇵🇪 Nivel Nacional</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="icon">💡</span>
+                    Visión a Largo Plazo
+                </h2>
+                <p>Convertirnos en un referente nacional de excelencia en el sistema de flagrancia delictiva, contribuyendo a una <strong>justicia oportuna, célere y eficaz</strong> para todos los ciudadanos.</p>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="frase-motivacional">"La excelencia se construye en equipo"</p>
+            <p class="lema">Justicia Oportuna, Célere y Eficaz</p>
+            
+            <div class="facilitador">
+                <p class="nombre">Walter Marroquín Aranzamendi</p>
+                <p class="cargo">Juez Coordinador — Unidad de Flagrancia</p>
+                <p class="cargo">Corte Superior de Justicia de Arequipa</p>
+            </div>
+            
+            <p class="year">Escuela de Flagrancia © 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // ==========================================
+        // FUNCIONES DE MODO OSCURO
+        // ==========================================
+        
+        function toggleDarkMode() {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            const text = document.getElementById('theme-text');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.textContent = '☀️';
+                text.textContent = 'Modo Claro';
+                localStorage.setItem('escuela_flagrancia_theme', 'dark');
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Modo Oscuro';
+                localStorage.setItem('escuela_flagrancia_theme', 'light');
+            }
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('escuela_flagrancia_theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-icon').textContent = '☀️';
+                document.getElementById('theme-text').textContent = 'Modo Claro';
+            }
+        }
+
+        // ==========================================
+        // FUNCIONES DE NAVEGACIÓN
+        // ==========================================
+        
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            event.target.closest('.tab-btn').classList.add('active');
+            
+            // Actualizar dashboard cuando se muestra
+            if (tabId === 'dashboard') {
+                updateDashboard();
+            }
+        }
+
+        function toggleModulo(element) {
+            element.classList.toggle('open');
+        }
+
+        // ==========================================
+        // FUNCIONES DE PROGRESO
+        // ==========================================
+        
+        // Mapeo de sesiones a módulos
+        const sesionesModulos = {
+            'sesion-0': 'inaugural',
+            'sesion-1': 'm1', 'sesion-2': 'm1', 'sesion-3': 'm1',
+            'sesion-4': 'm2', 'sesion-5': 'm2', 'sesion-6': 'm2', 'sesion-7': 'm2',
+            'sesion-8': 'm3', 'sesion-9': 'm3', 'sesion-10': 'm3',
+            'sesion-11': 'm4', 'sesion-12': 'm4',
+            'sesion-13': 'm5', 'sesion-14': 'm5', 'sesion-15': 'm5', 'sesion-16': 'm5',
+            'sesion-17': 'cierre'
+        };
+
+        const sesionesPorModulo = {
+            'm1': 3, 'm2': 4, 'm3': 3, 'm4': 2, 'm5': 4
+        };
+
+        const datosSesiones = [
+            { id: 'sesion-0', titulo: 'Reunión Inaugural', fecha: 'Lun. 05/01/2026' },
+            { id: 'sesion-1', titulo: 'Protocolo: Roles y funciones', fecha: 'Mié. 08/01/2026' },
+            { id: 'sesion-2', titulo: 'Protocolo: Flujo del proceso', fecha: 'Mié. 15/01/2026' },
+            { id: 'sesion-3', titulo: 'Protocolo: Problemas y soluciones', fecha: 'Mié. 22/01/2026' },
+            { id: 'sesion-4', titulo: 'Ley 32348: Estructura del sistema', fecha: 'Mié. 29/01/2026' },
+            { id: 'sesion-5', titulo: 'Ley 32348: Principios y competencias', fecha: 'Mié. 05/02/2026' },
+            { id: 'sesion-6', titulo: 'Ley 32348: Procedimientos especiales', fecha: 'Mié. 12/02/2026' },
+            { id: 'sesion-7', titulo: 'Ley 32348: Modificaciones NCPP', fecha: 'Mié. 19/02/2026' },
+            { id: 'sesion-8', titulo: 'Ley 32130: Principales modificaciones', fecha: 'Mié. 26/02/2026' },
+            { id: 'sesion-9', titulo: 'Ley 32130: Impacto en investigación', fecha: 'Mié. 05/03/2026' },
+            { id: 'sesion-10', titulo: 'Ley 32130: Casos prácticos', fecha: 'Mié. 12/03/2026' },
+            { id: 'sesion-11', titulo: 'Sentencia TC: Antecedentes', fecha: 'Mié. 19/03/2026' },
+            { id: 'sesion-12', titulo: 'Sentencia TC: Implicancias', fecha: 'Mié. 26/03/2026' },
+            { id: 'sesion-13', titulo: 'Acuerdo Plenario 2-2016', fecha: 'Mié. 02/04/2026' },
+            { id: 'sesion-14', titulo: 'Tipos de flagrancia', fecha: 'Mié. 09/04/2026' },
+            { id: 'sesion-15', titulo: 'Casaciones emblemáticas', fecha: 'Mié. 16/04/2026' },
+            { id: 'sesion-16', titulo: 'Criterios del TC', fecha: 'Mié. 23/04/2026' },
+            { id: 'sesion-17', titulo: 'Sesión de Cierre', fecha: 'Mié. 30/04/2026' }
+        ];
+        
+        function updateProgress() {
+            const totalSesiones = document.querySelectorAll('.sesion-item').length;
+            const completadas = document.querySelectorAll('.sesion-item.completada').length;
+            const pendientes = totalSesiones - completadas;
+            const porcentaje = Math.round((completadas / totalSesiones) * 100);
+            const horasEstimadas = completadas * 0.75;
+
+            // Actualizar barra de progreso principal
+            document.getElementById('sesiones-completadas').textContent = completadas;
+            document.getElementById('total-sesiones').textContent = totalSesiones;
+            document.getElementById('progress-percentage').textContent = porcentaje + '%';
+            document.getElementById('completadas-count').textContent = completadas;
+            document.getElementById('pendientes-count').textContent = pendientes;
+            document.getElementById('horas-count').textContent = horasEstimadas.toFixed(1);
+            document.getElementById('progress-fill').style.width = porcentaje + '%';
+        }
+
+        function updateDashboard() {
+            const totalSesiones = document.querySelectorAll('.sesion-item').length;
+            const completadas = document.querySelectorAll('.sesion-item.completada').length;
+            const pendientes = totalSesiones - completadas;
+            const porcentaje = Math.round((completadas / totalSesiones) * 100);
+            const horasEstimadas = completadas * 0.75;
+
+            // Actualizar tarjetas
+            document.getElementById('dash-porcentaje').textContent = porcentaje + '%';
+            document.getElementById('dash-completadas').textContent = completadas;
+            document.getElementById('dash-pendientes').textContent = pendientes;
+            document.getElementById('dash-horas').textContent = horasEstimadas.toFixed(1);
+            document.getElementById('dash-participantes').textContent = participantes.length + 1; // +1 por el facilitador
+
+            // Calcular progreso por módulo
+            const progresoModulos = { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0 };
+            
+            document.querySelectorAll('.sesion-item.completada').forEach(sesion => {
+                const modulo = sesionesModulos[sesion.id];
+                if (modulo && modulo.startsWith('m')) {
+                    progresoModulos[modulo]++;
+                }
+            });
+
+            // Actualizar barras de módulos
+            for (let i = 1; i <= 5; i++) {
+                const modKey = 'm' + i;
+                const completadasModulo = progresoModulos[modKey];
+                const totalModulo = sesionesPorModulo[modKey];
+                const porcModulo = Math.round((completadasModulo / totalModulo) * 100);
+                
+                document.getElementById(`m${i}-percent`).textContent = porcModulo + '%';
+                document.getElementById(`m${i}-fill`).style.width = porcModulo + '%';
+            }
+
+            // Encontrar próxima sesión
+            let proximaSesion = null;
+            for (const sesion of datosSesiones) {
+                const elemento = document.getElementById(sesion.id);
+                if (elemento && !elemento.classList.contains('completada')) {
+                    proximaSesion = sesion;
+                    break;
+                }
+            }
+
+            if (proximaSesion) {
+                document.getElementById('proxima-titulo').textContent = proximaSesion.titulo;
+                document.getElementById('proxima-fecha').textContent = proximaSesion.fecha;
+            } else {
+                document.getElementById('proxima-titulo').textContent = '¡Programa completado!';
+                document.getElementById('proxima-fecha').textContent = 'Todas las sesiones han sido realizadas';
+            }
+
+            // Actualizar resumen ejecutivo
+            let resumen = '';
+            if (completadas === 0) {
+                resumen = 'El programa de la Escuela de Flagrancia está por iniciar. La primera sesión está programada para el lunes 05 de enero de 2026. ¡Mucho éxito!';
+            } else if (completadas < totalSesiones / 3) {
+                resumen = `El programa ha iniciado con ${completadas} sesión(es) completada(s). Se ha avanzado un ${porcentaje}% del programa total. ¡Buen comienzo!`;
+            } else if (completadas < (totalSesiones * 2) / 3) {
+                resumen = `El programa avanza de manera sólida con ${completadas} sesiones completadas (${porcentaje}%). El equipo ha acumulado aproximadamente ${horasEstimadas.toFixed(1)} horas de capacitación.`;
+            } else if (completadas < totalSesiones) {
+                resumen = `¡Excelente progreso! Con ${completadas} sesiones completadas (${porcentaje}%), el programa está en su fase final. Pronto estarán listos para la Fase 2.`;
+            } else {
+                resumen = `¡Felicitaciones! El programa de autocapacitación ha sido completado exitosamente. El equipo ha acumulado ${horasEstimadas.toFixed(1)} horas de capacitación y está listo para iniciar la Fase 2: capacitación externa a Serenazgo, PNP y Ministerio Público.`;
+            }
+            document.getElementById('resumen-texto').textContent = resumen;
+        }
+
+        function toggleSesion(event, sesionId) {
+            event.stopPropagation();
+            const sesion = document.getElementById(sesionId);
+            const checkbox = sesion.querySelector('.sesion-checkbox');
+            
+            sesion.classList.toggle('completada');
+            checkbox.classList.toggle('checked');
+            
+            if (checkbox.classList.contains('checked')) {
+                checkbox.innerHTML = '✓';
+            } else {
+                checkbox.innerHTML = '';
+            }
+            
+            saveProgress();
+            updateProgress();
+            updateDashboard();
+        }
+
+        function saveProgress() {
+            const completadas = [];
+            document.querySelectorAll('.sesion-item.completada').forEach(sesion => {
+                completadas.push(sesion.id);
+            });
+            localStorage.setItem('escuela_flagrancia_progress', JSON.stringify(completadas));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('escuela_flagrancia_progress');
+            if (saved) {
+                const completadas = JSON.parse(saved);
+                completadas.forEach(id => {
+                    const sesion = document.getElementById(id);
+                    if (sesion) {
+                        sesion.classList.add('completada');
+                        const checkbox = sesion.querySelector('.sesion-checkbox');
+                        checkbox.classList.add('checked');
+                        checkbox.innerHTML = '✓';
+                    }
+                });
+            }
+            updateProgress();
+        }
+
+        // ==========================================
+        // FUNCIONES DE PARTICIPANTES
+        // ==========================================
+        
+        let participantes = [];
+        let editandoId = null;
+
+        function openModal(id = null) {
+            const modal = document.getElementById('modal-participante');
+            const titulo = document.getElementById('modal-title');
+            const form = document.getElementById('form-participante');
+            
+            if (id !== null) {
+                editandoId = id;
+                titulo.textContent = 'Editar Participante';
+                const p = participantes.find(x => x.id === id);
+                if (p) {
+                    document.getElementById('nombre').value = p.nombre;
+                    document.getElementById('cargo').value = p.cargo;
+                    document.getElementById('modulo').value = p.modulo || '';
+                }
+            } else {
+                editandoId = null;
+                titulo.textContent = 'Agregar Participante';
+                form.reset();
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-participante').classList.remove('active');
+            editandoId = null;
+        }
+
+        function guardarParticipante(event) {
+            event.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value.trim();
+            const cargo = document.getElementById('cargo').value;
+            const modulo = document.getElementById('modulo').value;
+            
+            if (editandoId !== null) {
+                const index = participantes.findIndex(x => x.id === editandoId);
+                if (index !== -1) {
+                    participantes[index] = { id: editandoId, nombre, cargo, modulo };
+                }
+            } else {
+                const nuevoId = Date.now();
+                participantes.push({ id: nuevoId, nombre, cargo, modulo });
+            }
+            
+            guardarParticipantesLocal();
+            renderParticipantes();
+            closeModal();
+            updateDashboard();
+        }
+
+        function eliminarParticipante(id) {
+            if (confirm('¿Está seguro de eliminar este participante?')) {
+                participantes = participantes.filter(x => x.id !== id);
+                guardarParticipantesLocal();
+                renderParticipantes();
+                updateDashboard();
+            }
+        }
+
+        function guardarParticipantesLocal() {
+            localStorage.setItem('escuela_flagrancia_participantes', JSON.stringify(participantes));
+        }
+
+        function cargarParticipantesLocal() {
+            const saved = localStorage.getItem('escuela_flagrancia_participantes');
+            if (saved) {
+                participantes = JSON.parse(saved);
+            }
+            renderParticipantes();
+        }
+
+        function renderParticipantes() {
+            const grid = document.getElementById('participantes-grid');
+            const facilitador = grid.querySelector('.participante-card');
+            grid.innerHTML = '';
+            grid.appendChild(facilitador);
+            
+            participantes.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'participante-card filled';
+                const iconoCargo = getIconoCargo(p.cargo);
+                
+                card.innerHTML = `
+                    <div class="participante-nombre">${iconoCargo} ${p.nombre}</div>
+                    <div class="participante-cargo">${p.cargo}</div>
+                    ${p.modulo ? `<span class="participante-modulo">${p.modulo}</span>` : '<span class="participante-modulo" style="background: #E0E0E0; color: #666;">Sin asignar</span>'}
+                    <div class="participante-actions">
+                        <button class="btn-action btn-edit" onclick="openModal(${p.id})">✏️ Editar</button>
+                        <button class="btn-action btn-delete" onclick="eliminarParticipante(${p.id})">🗑️ Eliminar</button>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function getIconoCargo(cargo) {
+            const iconos = {
+                'Juez': '👨‍⚖️',
+                'Juez Supernumerario': '👩‍⚖️',
+                'Asistente de Juez': '📋',
+                'Especialista Legal': '⚖️',
+                'Secretario Judicial': '📝',
+                'Técnico Judicial': '🔧',
+                'Personal Administrativo': '💼',
+                'Practicante': '🎓',
+                'Otro': '👤'
+            };
+            return iconos[cargo] || '👤';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('modal-participante').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // ==========================================
+        // INICIALIZACIÓN
+        // ==========================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            loadProgress();
+            cargarParticipantesLocal();
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>
